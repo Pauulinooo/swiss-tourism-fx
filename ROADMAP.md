@@ -90,8 +90,8 @@ Part A (`src/export_bq.py`, `docs/dashboard_guide.md`):
 - [x] Export script for BigQuery (`swiss_tourism_fx`, europe-west6): nights, backtest forecasts, WAPE sums, FX scenarios; `--dry-run` checks
 - [x] Upload to BigQuery: project `swiss-tourism-fx-2026` (dedicated, billing enabled), tables never expire
 - [x] Looker Studio build guide: demand history, forecast accuracy, FX scenario simulator
-- [x] Dashboard simplified to 3 pages (What happened, Who is most exposed, Plan the next season); mockups in `docs/dashboard_mockups/` (`src/dashboard_mockups.py`)
-- [ ] Build the Looker Studio dashboard by hand from the guide (replaces the Tableau Public plan)
+- [x] Dashboard simplified to 3 pages; first mockups (removed once the real dashboard was built)
+- [x] Looker Studio dashboard built and published ([live](https://lookerstudio.google.com/reporting/40746f6e-8d75-4448-ac13-7f77679b2f19), view only), 3 pages: **Next 12 months** (`outlook`), **Can you trust it?** (`forecasts_backtest`, `metrics`), **What moves it: the franc** (`canton_vulnerability`, `fx_scenarios`); PDF and screenshots in `docs/dashboard/`, final guide with control values in `docs/dashboard_guide.md`
 
 Part B — 12-month horizon (`src/long_horizon.py`, `src/run_long_horizon.py`, `src/outlook.py`, `notebooks/05_long_horizon.ipynb`):
 - [x] Horizon h = 1–12, direct strategy, same rules; `forecast.py` unchanged (scoped `horizons` override keeps the Sprint 3B cache valid)
@@ -101,7 +101,7 @@ Part B — 12-month horizon (`src/long_horizon.py`, `src/run_long_horizon.py`, `
 - [x] Export: `fx_scenarios` to 12 months with intervals, new tables `outlook` and `interval_coverage`; guide updated
 - [x] Upload the 12-month tables to BigQuery (6 tables, row counts checked in BigQuery)
 - [x] Forward-looking intervals (outlook, fx_scenarios) refitted on Jan 2024 – Jul 2026, without the 2023 rebound (decided after seeing the results; coverage reported under both rules)
-- [x] README in English: key findings, 3 charts, method, **limitations** (dashboard link to be added)
+- [x] README in English: key findings, 3 charts, method, **limitations** and dashboard link
 - [ ] *Optional storytelling:* the 2015 drop relative to the 2012–2014 trend (actual vs projected, Germany vs Switzerland), moved here from Sprint 2
 - [ ] 2-minute interview pitch: problem → data → finding → decision → limitations
 
