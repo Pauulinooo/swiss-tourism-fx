@@ -6,7 +6,8 @@
 
 **Tools:** Python (pandas, scikit-learn, statsmodels, ruptures), SQL (DuckDB, BigQuery), Looker Studio, Git/GitHub.
 
-[Dashboard: link to be added]
+**[Live dashboard (Looker Studio)](https://lookerstudio.google.com/reporting/40746f6e-8d75-4448-ac13-7f77679b2f19)**
+3 pages: Next 12 months · Can you trust it? · What moves it: the franc
 
 ## Key findings
 - **German demand stepped down twice, and has not come back.** Change-point detection finds two downward steps in German hotel nights: Jul 2011 (-15.0%) and Jun 2015 (-15.3%), around the franc surge and the end of the EUR/CHF floor. No break lines up with the 2008 crisis. In mid-2026, German nights are still about 14% below 2014.
@@ -18,6 +19,21 @@
 ![EUR/CHF and German hotel nights](reports/figures/02_eurchf_vs_german_nights.png)
 ![Change points in German, Swiss and US nights](reports/figures/07_change_points.png)
 ![Canton vulnerability to a 10% stronger franc](reports/figures/19_canton_vulnerability.png)
+
+## Dashboard
+**Next 12 months:** the forecast for Aug 2026 - Jul 2027 by canton and guest market, with an 80% range (low confidence).
+
+![Dashboard page 1: Next 12 months](docs/dashboard/page1.png)
+
+**Can you trust it?** Six months ahead the forecast beats "same month last year" (8.3% vs 8.7% error); at 12 months the gain disappears.
+
+![Dashboard page 2: Can you trust it?](docs/dashboard/page2.png)
+
+**What moves it: the franc.** A 10% stronger franc is linked to 2.2% fewer nights in Graubünden; euro markets would lose 2-3% of their nights.
+
+![Dashboard page 3: What moves it: the franc](docs/dashboard/page3.png)
+
+Build notes, calculated fields and control values: [`docs/dashboard_guide.md`](docs/dashboard_guide.md). PDF export: [`docs/dashboard/dashboard.pdf`](docs/dashboard/dashboard.pdf).
 
 ## Method
 1. **Data:** BFS HESTA monthly hotel nights, 7 cantons × 7 origin markets (2005-2026) and 8 paired resorts (2013-2026), plus SNB monthly exchange rates.
