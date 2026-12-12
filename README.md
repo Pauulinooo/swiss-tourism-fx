@@ -48,7 +48,18 @@ Build notes, calculated fields and control values: [`docs/dashboard_guide.md`](d
 - **Scuol merger.** Scuol merged with five villages on 1 Jan 2015, so the St. Moritz - Scuol pair cannot be compared across 2015 (found after the results; the luxury-vs-mid-range claim is not established).
 - **scikit-learn instead of LightGBM.** Results use `HistGradientBoostingRegressor`, because LightGBM could not be installed on the development machine; the backend is a parameter in `src/forecast.py`.
 
-Built with Claude Code as a pair programmer; I defined the questions, scope and methodology and reviewed every PR.
+## How this was built
+Independent project, built after the Le Wagon Data Analytics bootcamp. I used Claude Code as a pair programmer
+for the code; the analytical decisions were mine:
+- **Framed the product:** turned "does the franc matter?" into a forecast hotels can plan with (1–12 months,
+  by canton, market and resort type), with the franc as the explanatory variable.
+- **Set the questions and hypotheses before the results:** which markets and cantons, what to exclude (India,
+  UAE, covid), my own predictions for the change points, and the Sprint 5 rules committed first.
+- **Kept the honest result:** the model beats "same month last year" only up to ~6 months, and the dashboard says so.
+- **Designed and built the dashboard by hand** in Looker Studio: forecast first, one message per page.
+- **Debugged it against the source:** when two charts showed wrong numbers, I checked the BigQuery tables with SQL
+  and traced the cause to report-level filters (documented in `docs/dashboard_guide.md`).
+- **Reviewed every pull request** before merging.
 
 ## Reproduce
 Python 3.12; `requirements.txt` pins exact versions.
