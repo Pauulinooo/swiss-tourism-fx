@@ -25,3 +25,11 @@ Raw files in `raw/` are exactly as downloaded and are never edited. `src/load_da
 - **Tujetsch added** (mid-range pair for Klosters): complete from Jan 2013, except one suppressed German month (Nov 2025).
 - **Final luxury vs mid-range pairs:** St. Moritz–Scuol, Klosters–Tujetsch, Zermatt–Saas-Grund, Saanen (Gstaad)–Lenk.
 - **Excluded from pairs:** Surses, Crans-Montana, Val de Bagnes. Municipal mergers mean no data before 2016 / 2017 / 2021.
+
+## Terms of use
+- **BFS/FSO (HESTA):** non-commercial use with source attribution, under the FSO terms of use
+  (https://www.bfs.admin.ch/bfs/en/home/bfs/bundesamt-statistik/nutzungsbedingungen.html).
+  Source: Swiss Federal Statistical Office (FSO), HESTA, tables px-x-1003020000_101 and px-x-1003020000_102.
+- **SNB exchange rates:** non-commercial use with source attribution, under the SNB copyright terms
+  (https://www.snb.ch/en/srv/disclaimer_copyright). Source: Swiss National Bank, data portal (cube devkum).
+- Commercial reuse of either dataset requires the data owner's permission.

@@ -46,7 +46,7 @@ Build notes, calculated fields and control values: [`docs/dashboard_guide.md`](d
 - **Hotels only.** HESTA does not cover holiday flats or Airbnb, so a shift of guests to them looks like lost demand.
 - **Associations, not causation.** FX effects are measured as links, not causal effects; the 2015 shock overlaps the Airbnb boom.
 - **Scuol merger.** Scuol merged with five villages on 1 Jan 2015, so the St. Moritz - Scuol pair cannot be compared across 2015 (found after the results; the luxury-vs-mid-range claim is not established).
-- **scikit-learn instead of LightGBM.** Results use `HistGradientBoostingRegressor`, because LightGBM could not be installed on the development machine; the backend is a parameter in `src/forecast.py`.
+- **Model backend.** Results use scikit-learn's HistGradientBoostingRegressor; LightGBM is an optional backend selected in `src/forecast.py`.
 
 ## How this was built
 Independent project, built after the Le Wagon Data Analytics bootcamp. I used Claude Code as a pair programmer
