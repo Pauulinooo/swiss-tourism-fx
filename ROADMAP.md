@@ -52,12 +52,6 @@ Part A (`notebooks/02_fx_effect.ipynb`):
 - [x] **Asymmetry** test (appreciation vs depreciation, Wald test)
 - [x] Feature spec for Sprint 3
 
-Part B *(optional, skipped for now; Sprint 3 went first)*:
-- [ ] FX link by canton × market (same YoY design, lags ≥ h per horizon, own currency per market): which series should get an FX feature
-- [ ] Luxury vs mid-range pairs (commune level): **Germany vs Switzerland only**, see note below
-- [ ] Arrivals vs length of stay (commune level): fewer guests, or shorter stays?
-- [ ] *Extension (optional):* substitution towards Austria (Statistik Austria, German nights) and towards holiday flats (BFS PASTA, from 2017)
-
 **Deliverable:** feature spec for the forecast (regimes, FX lags, symmetric or not), backed by evidence.
 
 ## Sprint 3 — Forecasting (main deliverable)
@@ -75,11 +69,7 @@ Part B (`src/run_experiments.py`, `notebooks/04_forecast_experiments.ipynb`):
 - [x] Shock backtests on the 49 canton × origin series: Jan 2015 – Dec 2016 and Sep 2011 – Dec 2012
 - [x] Noise floor: 20 circular shifts of FX (24+ months, all currencies together), plus Diebold–Mariano per origin market with Holm adjustment
 - [x] Simple combinations (naive + model) / 2, without and with FX, by horizon
-- [ ] SARIMAX with and without FX as exogenous variable (classical benchmark)
-- [ ] Regime indicators from change points re-detected inside each training window (part A uses calendar covid/post-covid indicators only)
-- [ ] One experiment: appreciation/depreciation split (where the Wald test flagged it, h = 1–5), kept only if it lowers forecast error
-- [ ] Validate out of sample the FX lag choice and the symmetry rule (both were selected on the full sample in notebook 02)
-- [ ] Prediction intervals (e.g. quantile loss) for staffing decisions
+- [x] Prediction intervals for staffing decisions: empirical 80% intervals from backtest errors (Sprint 4B, notebook 05)
 
 **Deliverable:** a 1–6-month forecast per series, and where the franc improves it.
 
@@ -102,8 +92,6 @@ Part B — 12-month horizon (`src/long_horizon.py`, `src/run_long_horizon.py`, `
 - [x] Upload the 12-month tables to BigQuery (6 tables, row counts checked in BigQuery)
 - [x] Forward-looking intervals (outlook, fx_scenarios) refitted on Jan 2024 – Jul 2026, without the 2023 rebound (decided after seeing the results; coverage reported under both rules)
 - [x] README in English: key findings, 3 charts, method, **limitations** and dashboard link
-- [ ] *Optional storytelling:* the 2015 drop relative to the 2012–2014 trend (actual vs projected, Germany vs Switzerland), moved here from Sprint 2
-- [ ] 2-minute interview pitch: problem → data → finding → decision → limitations
 
 **Deliverable:** public repo + dashboard link, ready for CV and LinkedIn.
 
@@ -120,6 +108,24 @@ Prediction and rules committed before any result (commit b2158c5).
 - [x] `tests/`: pytest on synthetic data (no look-ahead, WAPE, FX shifts, DM, Holm, data checks)
 - [x] GitHub Actions: pinned install + pytest on every push and PR; badge in the README
 - [x] `requirements.txt` pinned to exact versions (Python 3.12); MIT `LICENSE`; empty `dashboard/` removed
+
+## Possible next steps
+Not needed for the results above; ideas for extending the project.
+
+FX analysis (Sprint 2, part B):
+- [ ] FX link by canton × market (same YoY design, lags ≥ h per horizon, own currency per market): which series should get an FX feature
+- [ ] Luxury vs mid-range pairs (commune level): **Germany vs Switzerland only**, see note below
+- [ ] Arrivals vs length of stay (commune level): fewer guests, or shorter stays?
+- [ ] Substitution towards Austria (Statistik Austria, German nights) and towards holiday flats (BFS PASTA, from 2017)
+
+Forecasting (Sprint 3, part B):
+- [ ] SARIMAX with and without FX as exogenous variable (classical benchmark)
+- [ ] Regime indicators from change points re-detected inside each training window (part A uses calendar covid/post-covid indicators only)
+- [ ] One experiment: appreciation/depreciation split (where the Wald test flagged it, h = 1–5), kept only if it lowers forecast error
+- [ ] Validate out of sample the FX lag choice and the symmetry rule (both were selected on the full sample in notebook 02)
+
+Storytelling:
+- [ ] The 2015 drop relative to the 2012–2014 trend (actual vs projected, Germany vs Switzerland)
 
 ---
 
