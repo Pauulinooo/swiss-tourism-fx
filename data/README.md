@@ -27,9 +27,9 @@ Raw files in `raw/` are exactly as downloaded and are never edited. `src/load_da
 - **Excluded from pairs:** Surses, Crans-Montana, Val de Bagnes. Municipal mergers mean no data before 2016 / 2017 / 2021.
 
 ## Terms of use
-
-- **BFS/FSO (HESTA):** reused under the Swiss open government data terms, with source attribution:
-  "Source: Swiss Federal Statistical Office (FSO), HESTA".
-- **SNB exchange rates** (data.snb.ch): reused with source attribution: "Source: Swiss National Bank".
-
-Check the providers' current terms pages before reusing the data elsewhere.
+- **BFS/FSO (HESTA):** non-commercial use with source attribution, under the FSO terms of use
+  (https://www.bfs.admin.ch/bfs/en/home/bfs/bundesamt-statistik/nutzungsbedingungen.html).
+  Source: Swiss Federal Statistical Office (FSO), HESTA, tables px-x-1003020000_101 and px-x-1003020000_102.
+- **SNB exchange rates:** non-commercial use with source attribution, under the SNB copyright terms
+  (https://www.snb.ch/en/srv/disclaimer_copyright). Source: Swiss National Bank, data portal (cube devkum).
+- Commercial reuse of either dataset requires the data owner's permission.
